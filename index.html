@@ -49,6 +49,7 @@ small{display:block;font-size:14px;color:var(--soft);margin-top:2px}small.roed{c
 .koeb u{font-size:14px;color:var(--blaa);text-underline-offset:3px}.koeb:hover .pris{text-decoration:underline;text-decoration-thickness:3px}
 .snart{background:#f1f2f4}.snart .bil i{filter:grayscale(1);opacity:.6}.snart .koeb{color:var(--soft)}.snart .maerker span{background:var(--soft);color:#fff}
 .start{align-self:flex-start;background:var(--ink);color:#fff;padding:6px 10px;margin-bottom:12px;font-size:14px;font-weight:700;line-height:1.25;border-radius:4px}
+#nulstil{min-height:44px;margin-top:8px;padding:0;border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 footer{color:var(--soft);font-size:14px;margin-top:36px;max-width:75ch}
 dialog{border:0;border-radius:12px;padding:0;max-width:94vw;max-height:94vh;overflow:auto;color:var(--ink);background:#fff}dialog::backdrop{background:#0b1a2ed9}
 #stort{display:grid;place-items:center;background:#fff}#stort svg{width:min(70vw,360px);height:min(70vw,360px)}.dtekst{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:14px 18px;position:sticky;bottom:0;background:#fff}.dtekst b{font-size:18px}
@@ -60,7 +61,7 @@ dialog{border:0;border-radius:12px;padding:0;max-width:94vw;max-height:94vh;over
 <div class="w felt"><div class="prisbar" role="group" aria-label="Pris"><p><b>Pris</b> <output id="pristekst"></output></p><div class="spor"><input id="pfra" type="range" min="0" step="1" aria-label="Laveste pris"><input id="ptil" type="range" min="0" step="1" aria-label="Højeste pris"></div></div>
 <label>Sortér efter: <select id="sort"><option value="avis">Som i avisen</option><option value="pris">Billigste først</option><option value="rabat">Største rabat først</option></select></label></div>
 <main class="w"><p id="antal" role="status"></p><div id="liste"></div>
-<footer><strong>Privat, uofficiel side</strong> uden tilknytning til Lidl. Varer og priser er læst fra tilbudsavisen, og der kan være fejl. Billederne er udsnit af avisen og vises direkte fra Lidl. Priser markeret Lidl Plus kræver Lidls app. Tjek altid prisen i butikken. <a href="https://www.lidl.dk/c/tilbudsavis/s10013730">Åbn tilbudsavisen hos Lidl</a></footer></main>
+<footer><strong>Privat, uofficiel side</strong> uden tilknytning til Lidl. Varer og priser er læst fra tilbudsavisen, og der kan være fejl. Billederne er udsnit af avisen og vises direkte fra Lidl. Priser markeret Lidl Plus kræver Lidls app. Tjek altid prisen i butikken. <a href="https://www.lidl.dk/c/tilbudsavis/s10013730">Åbn tilbudsavisen hos Lidl</a><br><button id="nulstil">Nulstil</button></footer></main>
 <dialog id="vindue" aria-labelledby="dnavn"><div id="stort"></div><div class="dtekst"><div><b id="dnavn"></b><small id="dinfo"></small></div><span><a id="dlink" target="_blank" rel="noopener">Se i avisen</a> &nbsp; <button id="luk" class="pille" autofocus>Luk</button></span></div></dialog>
 <script src="ikoner.js"></script>
 <script>
@@ -141,6 +142,11 @@ $('tjek').onclick=async()=>{
   catch{$('svar').textContent=kl()+'Listen er opdateret, men Lidl svarede ikke.'}
  }catch{$('svar').textContent='Siden kunne ikke opdateres. Tjek din forbindelse, og prøv igen.'}
  b.disabled=false;b.textContent='Tjek for nye aviser';
+};
+// Test: tømmer kun listen i denne browser. tilbud.json på GitHub bliver ikke rørt
+$('nulstil').onclick=()=>{
+ if(!D)return;alle=D.varer.filter(v=>!snart(v)).slice(0,1);D.aviser={};$('q').value='';$('pfra').value=0;$('ptil').value=SIDST;prisbar();status();tegn();
+ $('svar').textContent='Listen er nulstillet til 1 vare i din browser. Tryk på "Tjek for nye aviser" for at hente alt igen.';scrollTo(0,0);tjekLidl().catch(()=>{});
 };
 $('q').oninput=$('sort').onchange=()=>D&&tegn();
 // Enderne kan mødes, men ikke krydse hinanden
