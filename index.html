@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="da"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lidl Tilbud</title>
+<title>Lidl Tilbud (uofficiel)</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0050aa">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230050aa'/%3E%3Cpath d='M9 23L23 9' stroke='%23fff000' stroke-width='3.500' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='11' r='3.500' fill='%23fff000'/%3E%3Ccircle cx='21' cy='21' r='3.500' fill='%23fff000'/%3E%3C/svg%3E">
@@ -18,8 +18,6 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var
 #aviser{display:flex;flex-wrap:wrap;gap:8px}#aviser li{background:var(--lys);border-radius:24px;padding:7px 18px;line-height:1.25}#aviser b{display:block;font-size:15px}#aviser span{font-size:14px;color:var(--soft)}
 #aviser .ulaest{background:#fff;box-shadow:inset 0 0 0 2px var(--blaa)}
 .pille{height:44px;padding:0 18px;border:1px solid var(--soft);border-radius:22px;background:#fff;white-space:nowrap}.pille:hover{border-color:var(--blaa);color:var(--blaa)}.pille[aria-pressed=true]{background:var(--blaa);border-color:var(--blaa);color:#fff}
-#tjek{border-color:var(--blaa);color:var(--blaa);font-weight:700}#tjek:hover{background:var(--lys)}#tjek:disabled{opacity:.7;cursor:wait}
-#svar{padding-bottom:12px;font-weight:600}#svar:empty{display:none}
 header{background:var(--blaa);color:#fff;padding:22px 0}header :focus-visible{outline-color:var(--gul)}
 header .w{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:space-between}
 h1{font-size:clamp(30px,5vw,40px);font-weight:900;line-height:1.05}#info{color:var(--gul);font-weight:700;margin-top:4px}
@@ -49,19 +47,16 @@ small{display:block;font-size:14px;color:var(--soft);margin-top:2px}small.roed{c
 .koeb u{font-size:14px;color:var(--blaa);text-underline-offset:3px}.koeb:hover .pris{text-decoration:underline;text-decoration-thickness:3px}
 .snart{background:#f1f2f4}.snart .bil i{filter:grayscale(1);opacity:.6}.snart .koeb{color:var(--soft)}.snart .maerker span{background:var(--soft);color:#fff}
 .start{align-self:flex-start;background:var(--ink);color:#fff;padding:6px 10px;margin-bottom:12px;font-size:14px;font-weight:700;line-height:1.25;border-radius:4px}
-#nulstil{min-height:44px;margin-top:8px;padding:0;border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
-footer{color:var(--soft);font-size:14px;margin-top:36px;max-width:75ch}
 dialog{border:0;border-radius:12px;padding:0;max-width:94vw;max-height:94vh;overflow:auto;color:var(--ink);background:#fff}dialog::backdrop{background:#0b1a2ed9}
 #stort{display:grid;place-items:center;background:#fff}#stort svg{width:min(70vw,360px);height:min(70vw,360px)}.dtekst{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:14px 18px;position:sticky;bottom:0;background:#fff}.dtekst b{font-size:18px}
 @media(max-width:560px){.w{padding-inline:14px}.net{margin-inline:-14px}.net li{padding:12px}.pris{font-size:29px}}
 </style></head><body>
-<div class="w"><div class="linje"><ul id="aviser" aria-label="Aviser på siden"></ul><button id="tjek" class="pille">Tjek for nye aviser</button></div><p id="svar" role="status"></p></div>
+<div class="w"><div class="linje"><ul id="aviser" aria-label="Aviser på siden"></ul></div></div>
 <header><div class="w"><div><h1>Lidl Tilbud</h1><p id="info">Henter tilbud …</p></div>
 <div class="soeg"><input id="q" type="search" placeholder="Søg efter vare eller mærke" aria-label="Søg efter vare eller mærke"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3a7.500 7.500 0 1 0 0 15 7.500 7.500 0 0 0 0-15zM16 16l5 5" fill="none" stroke="#5a626b" stroke-width="2" stroke-linecap="round"/></svg></div></div></header>
 <div class="w felt"><div class="prisbar" role="group" aria-label="Pris"><p><b>Pris</b> <output id="pristekst"></output></p><div class="spor"><input id="pfra" type="range" min="0" step="1" aria-label="Laveste pris"><input id="ptil" type="range" min="0" step="1" aria-label="Højeste pris"></div></div>
 <label>Sortér efter: <select id="sort"><option value="avis">Som i avisen</option><option value="pris">Billigste først</option><option value="rabat">Største rabat først</option></select></label></div>
-<main class="w"><p id="antal" role="status"></p><div id="liste"></div>
-<footer><strong>Privat, uofficiel side</strong> uden tilknytning til Lidl. Varer og priser er læst fra tilbudsavisen, og der kan være fejl. Billederne er udsnit af avisen og vises direkte fra Lidl. Priser markeret Lidl Plus kræver Lidls app. Tjek altid prisen i butikken. <a href="https://www.lidl.dk/c/tilbudsavis/s10013730">Åbn tilbudsavisen hos Lidl</a><br><button id="nulstil">Nulstil</button></footer></main>
+<main class="w"><p id="antal" role="status"></p><div id="liste"></div></main>
 <dialog id="vindue" aria-labelledby="dnavn"><div id="stort"></div><div class="dtekst"><div><b id="dnavn"></b><small id="dinfo"></small></div><span><a id="dlink" target="_blank" rel="noopener">Se i avisen</a> &nbsp; <button id="luk" class="pille" autofocus>Luk</button></span></div></dialog>
 <script src="ikoner.js"></script>
 <script>
@@ -77,8 +72,8 @@ let D,alle=[],ulaest=[],idag=nu();
 const snart=v=>v.fra>idag,rab=v=>v.foer&&v.pris?Math.floor((v.foer-v.pris)/v.foer*100):0,start=v=>`${v.fra===v.til?'kun':'fra'} ${ugedag(v.fra)}`;
 const link=v=>/^https:\/\/www\.lidl\.dk\//.test(v.avis)?v.avis+(+v.side||1):'https://www.lidl.dk/c/tilbudsavis/s10013730';
 const f=hent('tilbud-filter',{});$('q').value=f.q||'';$('sort').value=['pris','rabat'].includes(f.s)?f.s:'avis';try{localStorage.removeItem('tilbud-kurv')}catch{}
-// Skyderen har små trin ved lave priser og store ved høje, så den er let at ramme med. Yderst betyder ingen grænse
-const TRIN=[0,5,10,15,20,25,30,35,40,50,60,75,100,125,150,200,300,Infinity],SIDST=TRIN.length-1;
+// Skyderen går i trin på 2 kr. op til 100. Yderst til højre betyder ingen grænse
+const TRIN=[...Array.from({length:51},(_,i)=>i*2),Infinity],SIDST=TRIN.length-1;
 for(const[i,v]of[['pfra',f.lav],['ptil',f.hoej]]){$(i).max=SIDST;$(i).value=TRIN.includes(v)?TRIN.indexOf(v):i==='pfra'?0:SIDST}
 const prisbar=()=>{
  const a=+$('pfra').value,b=+$('ptil').value,sp=document.querySelector('.spor').style,lav=TRIN[a],hoej=TRIN[b];
@@ -134,20 +129,6 @@ const tjekLidl=async()=>{
  const a=j.categories.flatMap(c=>c.subcategories).filter(s=>s.name==='Lidl avisen').flatMap(s=>s.flyers);if(!a.length)throw 0;
  ulaest=a.map(x=>({navn:navnPaa(x.flyerUrlAbsolute),url:x.flyerUrlAbsolute,fra:x.offerStartDate,til:x.offerEndDate})).filter(x=>x.navn&&/^https:\/\/www\.lidl\.dk\//.test(x.url)&&x.til>=nu()&&!D.aviser[x.navn]);status();
 };
-$('tjek').onclick=async()=>{
- const b=$('tjek'),kl=()=>'Tjekket kl. '+new Date().toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit'})+'. ';b.disabled=true;b.textContent='Tjekker …';
- try{const foer=alle.length?new Set(Object.keys(D.aviser)):new Set();await hentListe();
-  const nye=Object.keys(D.aviser).filter(x=>!foer.has(x)).length;
-  try{await tjekLidl();$('svar').textContent=kl()+(nye?'Nye tilbud er lagt ind. ':'')+(ulaest.length?'Lidl har en ny avis, som ikke er lagt ind endnu. Den kommer ved næste opdatering om morgenen. Vil du have den nu, så kør opgaven i Claude.':'Alle Lidls aviser er på siden.')}
-  catch{$('svar').textContent=kl()+'Listen er opdateret, men Lidl svarede ikke.'}
- }catch{$('svar').textContent='Siden kunne ikke opdateres. Tjek din forbindelse, og prøv igen.'}
- b.disabled=false;b.textContent='Tjek for nye aviser';
-};
-// Test: tømmer kun listen i denne browser. tilbud.json på GitHub bliver ikke rørt
-$('nulstil').onclick=()=>{
- if(!D)return;alle=D.varer.filter(v=>!snart(v)).slice(0,1);D.aviser={};$('q').value='';$('pfra').value=0;$('ptil').value=SIDST;prisbar();status();tegn();
- $('svar').textContent='Listen er nulstillet til 1 vare i din browser. Tryk på "Tjek for nye aviser" for at hente alt igen.';scrollTo(0,0);tjekLidl().catch(()=>{});
-};
 $('q').oninput=$('sort').onchange=()=>D&&tegn();
 // Enderne kan mødes, men ikke krydse hinanden
 $('pfra').oninput=()=>{if(+$('pfra').value>+$('ptil').value||+$('pfra').value===SIDST)$('pfra').value=Math.min($('ptil').value,SIDST-1);prisbar();D&&tegn()};
@@ -159,7 +140,9 @@ $('liste').onclick=x=>{
  $('dnavn').textContent=v.navn;$('dinfo').textContent=[v.maerke,v.maengde,v.pris==null?'':tal(v.pris)+' kr.',snart(v)?'gælder '+start(v):''].filter(Boolean).join(' · ');$('dlink').href=link(v);vindue.showModal();
 };
 $('luk').onclick=()=>vindue.close();vindue.onclick=x=>{if(x.target===vindue||x.target.closest('#stort'))vindue.close()};
-document.addEventListener('visibilitychange',()=>{if(D&&!document.hidden&&nu()!==idag)hentListe().catch(()=>{})});
+// Henter selv den nyeste liste, når man vender tilbage til siden
+let sidst=Date.now();
+document.addEventListener('visibilitychange',()=>{if(D&&!document.hidden&&(nu()!==idag||Date.now()-sidst>6e5)){sidst=Date.now();hentListe().then(tjekLidl).catch(()=>{})}});
 hentListe().then(()=>tjekLidl().catch(()=>{})).catch(()=>{$('info').textContent='Tilbuddene kunne ikke hentes. Genindlæs siden.'});
 }
 </script></body></html>
