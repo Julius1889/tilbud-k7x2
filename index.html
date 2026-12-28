@@ -24,13 +24,16 @@ header{background:var(--blaa);color:#fff;padding:22px 0}header :focus-visible{ou
 header .w{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:space-between}
 h1{font-size:clamp(30px,5vw,40px);font-weight:900;line-height:1.05}#info{color:var(--gul);font-weight:700;margin-top:4px}
 .soeg{position:relative;flex:1 1 300px;max-width:560px}#q{width:100%;height:50px;border:1px solid var(--soft);border-radius:25px;background:#fff;color:var(--ink);padding:0 50px 0 20px}#q::placeholder{color:var(--soft)}.soeg svg{position:absolute;right:16px;top:14px;width:22px;height:22px;pointer-events:none}
-.felt{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:18px 4px}
-.felt label{display:flex;gap:8px;align-items:center;min-height:44px}
-.felt input[type=checkbox]{width:22px;height:22px;accent-color:var(--blaa);flex:none;margin:0}
-.prisfelt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:0;margin:0;padding:0}.prisfelt legend{float:left;font-weight:700;padding:0}
-.prisfelt input{width:84px;height:44px;border:1px solid var(--soft);border-radius:22px;padding:0 14px;background:#fff}
+.felt{display:flex;flex-wrap:wrap;gap:10px 40px;align-items:center;justify-content:space-between;padding-top:18px}.felt label{display:flex;gap:8px;align-items:center;min-height:44px}
+.prisbar{flex:1 1 280px;max-width:480px}.spor{--fra:0%;--til:100%;position:relative;height:44px;margin-inline:2px}
+.spor::before{content:"";position:absolute;inset:19px 13px;border-radius:3px;background:linear-gradient(90deg,var(--line) var(--fra),var(--blaa) var(--fra) var(--til),var(--line) var(--til))}
+.spor input{position:absolute;inset:0;width:100%;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;pointer-events:none}.spor input:focus-visible{outline:none}
+.spor input::-webkit-slider-runnable-track{background:none;height:44px}.spor input::-moz-range-track{background:none}
+.spor input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:28px;height:28px;margin-top:8px;border-radius:50%;background:#fff;border:3px solid var(--blaa);box-shadow:0 1px 4px #0004;cursor:grab;touch-action:none}
+.spor input::-moz-range-thumb{pointer-events:auto;box-sizing:border-box;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--blaa);box-shadow:0 1px 4px #0004;cursor:grab;touch-action:none}
+.spor input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--ink);outline-offset:2px}.spor input:focus-visible::-moz-range-thumb{outline:3px solid var(--ink);outline-offset:2px}
 select{height:44px;border:0;background:#fff;color:var(--blaa);font-weight:700}
-main{padding-block:8px 60px}#antal{color:var(--soft)}
+main{padding-block:8px 60px}#antal:empty{display:none}#antal{padding-top:20px}
 h2{font-size:28px;font-weight:900;margin:28px 0 14px}
 .net{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(50%,250px),1fr));overflow:hidden}
 
@@ -49,18 +52,13 @@ small{display:block;font-size:14px;color:var(--soft);margin-top:2px}small.roed{c
 footer{color:var(--soft);font-size:14px;margin-top:36px;max-width:75ch}
 dialog{border:0;border-radius:12px;padding:0;max-width:94vw;max-height:94vh;overflow:auto;color:var(--ink);background:#fff}dialog::backdrop{background:#0b1a2ed9}
 #stort{display:grid;place-items:center;background:#fff}#stort svg{width:min(70vw,360px);height:min(70vw,360px)}.dtekst{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:14px 18px;position:sticky;bottom:0;background:#fff}.dtekst b{font-size:18px}
-@media(max-width:560px){.w{padding-inline:14px}.net{margin-inline:-14px}.net li{padding:12px}.felt{gap:0 16px}.felt label{width:100%;margin-left:0!important}.pille[data-p]{padding:0 12px}.pris{font-size:29px}}
+@media(max-width:560px){.w{padding-inline:14px}.net{margin-inline:-14px}.net li{padding:12px}.pris{font-size:29px}}
 </style></head><body>
 <div class="w"><div class="linje"><ul id="aviser" aria-label="Aviser på siden"></ul><button id="tjek" class="pille">Tjek for nye aviser</button></div><p id="svar" role="status"></p></div>
 <header><div class="w"><div><h1>Lidl Tilbud</h1><p id="info">Henter tilbud …</p></div>
 <div class="soeg"><input id="q" type="search" placeholder="Søg efter vare eller mærke" aria-label="Søg efter vare eller mærke"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3a7.500 7.500 0 1 0 0 15 7.500 7.500 0 0 0 0-15zM16 16l5 5" fill="none" stroke="#5a626b" stroke-width="2" stroke-linecap="round"/></svg></div></div></header>
-<div class="w"><div class="felt"><fieldset class="prisfelt"><legend>Pris</legend><input id="pfra" inputmode="decimal" placeholder="Fra" aria-label="Pris fra, kroner"><span>–</span><input id="ptil" inputmode="decimal" placeholder="Til" aria-label="Pris til, kroner"><span>kr.</span>
-<span id="hurtig" style="display:contents"><button class="pille" data-p=",10">Højst 10</button><button class="pille" data-p=",20">Højst 20</button><button class="pille" data-p=",50">Højst 50</button><button class="pille" data-p="50,">Mindst 50</button></span></fieldset></div>
-<div class="felt" style="padding-top:4px">
-<label><input id="usnart" type="checkbox">Skjul ikke-aktive tilbud</label>
-<label><input id="uplus" type="checkbox">Skjul Lidl Plus-priser</label>
-<label><input id="ufast" type="checkbox">Skjul faste lave priser</label>
-<label style="margin-left:auto">Sortér efter: <select id="sort"><option value="avis">Som i avisen</option><option value="pris">Billigste først</option><option value="rabat">Største rabat først</option></select></label></div></div>
+<div class="w felt"><div class="prisbar" role="group" aria-label="Pris"><p><b>Pris</b> <output id="pristekst"></output></p><div class="spor"><input id="pfra" type="range" min="0" step="1" aria-label="Laveste pris"><input id="ptil" type="range" min="0" step="1" aria-label="Højeste pris"></div></div>
+<label>Sortér efter: <select id="sort"><option value="avis">Som i avisen</option><option value="pris">Billigste først</option><option value="rabat">Største rabat først</option></select></label></div>
 <main class="w"><p id="antal" role="status"></p><div id="liste"></div>
 <footer><strong>Privat, uofficiel side</strong> uden tilknytning til Lidl. Varer og priser er læst fra tilbudsavisen, og der kan være fejl. Billederne er udsnit af avisen og vises direkte fra Lidl. Priser markeret Lidl Plus kræver Lidls app. Tjek altid prisen i butikken. <a href="https://www.lidl.dk/c/tilbudsavis/s10013730">Åbn tilbudsavisen hos Lidl</a></footer></main>
 <dialog id="vindue" aria-labelledby="dnavn"><div id="stort"></div><div class="dtekst"><div><b id="dnavn"></b><small id="dinfo"></small></div><span><a id="dlink" target="_blank" rel="noopener">Se i avisen</a> &nbsp; <button id="luk" class="pille" autofocus>Luk</button></span></div></dialog>
@@ -77,9 +75,17 @@ const nu=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Copenhagen'}).for
 let D,alle=[],ulaest=[],idag=nu();
 const snart=v=>v.fra>idag,rab=v=>v.foer&&v.pris?Math.floor((v.foer-v.pris)/v.foer*100):0,start=v=>`${v.fra===v.til?'kun':'fra'} ${ugedag(v.fra)}`;
 const link=v=>/^https:\/\/www\.lidl\.dk\//.test(v.avis)?v.avis+(+v.side||1):'https://www.lidl.dk/c/tilbudsavis/s10013730';
-const f=hent('tilbud-filter',{});$('q').value=f.q||'';$('sort').value=['pris','rabat'].includes(f.s)?f.s:'avis';$('uplus').checked=!!f.p;$('ufast').checked=!!f.t;$('usnart').checked=!!f.n;$('pfra').value=f.a||'';$('ptil').value=f.b||'';try{localStorage.removeItem('tilbud-kurv')}catch{}
-// Tomt felt = ingen grænse. 12,50 og 12.50 virker begge
-const beloeb=i=>{const x=parseFloat($(i).value.replace(',','.'));return x>=0?x:null};
+const f=hent('tilbud-filter',{});$('q').value=f.q||'';$('sort').value=['pris','rabat'].includes(f.s)?f.s:'avis';try{localStorage.removeItem('tilbud-kurv')}catch{}
+// Skyderen har små trin ved lave priser og store ved høje, så den er let at ramme med. Yderst betyder ingen grænse
+const TRIN=[0,5,10,15,20,25,30,35,40,50,60,75,100,125,150,200,300,Infinity],SIDST=TRIN.length-1;
+for(const[i,v]of[['pfra',f.lav],['ptil',f.hoej]]){$(i).max=SIDST;$(i).value=TRIN.includes(v)?TRIN.indexOf(v):i==='pfra'?0:SIDST}
+const prisbar=()=>{
+ const a=+$('pfra').value,b=+$('ptil').value,sp=document.querySelector('.spor').style,lav=TRIN[a],hoej=TRIN[b];
+ sp.setProperty('--fra',a/SIDST*100+'%');sp.setProperty('--til',b/SIDST*100+'%');$('pfra').style.zIndex=a>SIDST/2?2:1;$('ptil').style.zIndex=a>SIDST/2?1:2;
+ const x=lav===hoej?`præcis ${lav} kr.`:!a&&b===SIDST?'alle priser':!a?`op til ${hoej} kr.`:b===SIDST?`fra ${lav} kr.`:`${lav}–${hoej} kr.`;
+ $('pristekst').textContent=x;$('pfra').setAttribute('aria-valuetext',lav+' kr.');$('ptil').setAttribute('aria-valuetext',b===SIDST?'ingen grænse':hoej+' kr.');
+};
+prisbar();
 
 // Fotoet er et udsnit af avissiden, hentet direkte fra Lidl. foto = [venstre, top, højre, bund] i procent af siden.
 const API='https://endpoints.leaflets.schwarz/v4/',sider={},navnPaa=u=>((u||'').match(/\/tilbudsavis\/([\w-]+)\//)||[])[1];
@@ -102,11 +108,10 @@ const kort=v=>`<li${snart(v)?' class="snart"':''}>${snart(v)?`<div class="start"
 ${v.maerke?`<span class="maerke">${e(v.maerke)}</span>`:'<span class="maerke">&nbsp;</span>'}<span class="navn">${e(v.navn)}</span><small>${[v.maengde,v.enhed&&v.enhed.replace('/',' kr./')].filter(Boolean).map(e).join(' · ')}</small>${v.note?`<small>${e(v.note)}</small>`:''}${v.til===idag?'<small class="roed">Sidste dag i dag</small>':v.fra===v.til?'':`<small>Til og med ${langt(v.til)}</small>`}
 <a class="koeb" href="${e(link(v))}" target="_blank" rel="noopener"><span class="maerker">${v.plus?'<span class="plus">Lidl Plus</span>':''}${rab(v)&&!v.foerTil?`<span>−${rab(v)}%</span>`:''}${v.fast?'<span class="fast">Fast lav pris</span>':''}</span>${v.pris==null?'<span class="pris nej">Pris ikke oplyst</span>':`<span class="pris">${v.antal?`<em>${e(v.antal)}</em>`:''}${prisTekst(v.pris)}</span>`}${v.foer?`<small>${v.plus?'Uden Plus':'Før'} ${tal(v.foer)}${v.foerTil?'–'+tal(v.foerTil):''} kr.</small>`:''}<u>Se i avisen, side ${+v.side}</u></a></li>`;
 const tegn=()=>{
- const q=$('q').value.trim().toLowerCase(),s=$('sort').value,p=$('uplus').checked,t=$('ufast').checked,n=$('usnart').checked,a=beloeb('pfra'),b=beloeb('ptil');gem('tilbud-filter',{q:$('q').value,s,p,t,n,a:$('pfra').value,b:$('ptil').value});
- for(const k of $('hurtig').children){const[x,y]=k.dataset.p.split(',');k.setAttribute('aria-pressed',$('pfra').value===x&&$('ptil').value===y)}
- const l=D.varer.filter(v=>(!n||!snart(v))&&(!p||!v.plus)&&(!t||!v.fast)&&(a==null||v.pris!=null&&v.pris>=a)&&(b==null||v.pris!=null&&v.pris<=b)&&(!q||(v.navn+' '+v.maerke+' '+v.kat).toLowerCase().includes(q)));
+ const q=$('q').value.trim().toLowerCase(),s=$('sort').value,lav=TRIN[$('pfra').value],hoej=TRIN[$('ptil').value],alt=!lav&&hoej===Infinity;gem('tilbud-filter',{q:$('q').value,s,lav,hoej});
+ const l=D.varer.filter(v=>(alt||v.pris!=null&&v.pris>=lav&&v.pris<=hoej)&&(!q||(v.navn+' '+v.maerke+' '+v.kat).toLowerCase().includes(q)));
  if(s==='pris')l.sort((a,b)=>(a.pris??1e9)-(b.pris??1e9));else if(s==='rabat')l.sort((a,b)=>rab(b)-rab(a));else l.sort((a,b)=>a.fra.localeCompare(b.fra)||a.avis.localeCompare(b.avis)||a.side-b.side);
- $('antal').textContent=l.length?`${l.length} tilbud. Tryk på et billede for at gøre det større, og på prisen for at se tilbuddet i avisen.`:'Ingen tilbud passer. Prøv et andet ord, en anden pris, eller fjern et flueben.';
+ $('antal').textContent=l.length?'':'Ingen tilbud passer. Prøv et andet ord eller en anden pris.';
  const del=(t,a)=>a.length?`<section><h2>${t} (${a.length})</h2><ul class="net">${a.map(kort).join('')}</ul></section>`:'';
  $('liste').innerHTML=del('Gælder nu',l.filter(v=>!snart(v)))+del('Starter senere',l.filter(snart));
 };
@@ -137,8 +142,10 @@ $('tjek').onclick=async()=>{
  }catch{$('svar').textContent='Siden kunne ikke opdateres. Tjek din forbindelse, og prøv igen.'}
  b.disabled=false;b.textContent='Tjek for nye aviser';
 };
-$('q').oninput=$('sort').onchange=$('usnart').onchange=$('uplus').onchange=$('ufast').onchange=$('pfra').oninput=$('ptil').oninput=()=>D&&tegn();
-$('hurtig').onclick=x=>{const k=x.target.closest('button');if(!k)return;const til=k.getAttribute('aria-pressed')!=='true',[a,b]=k.dataset.p.split(',');$('pfra').value=til?a:'';$('ptil').value=til?b:'';D&&tegn()};
+$('q').oninput=$('sort').onchange=()=>D&&tegn();
+// Enderne kan mødes, men ikke krydse hinanden
+$('pfra').oninput=()=>{if(+$('pfra').value>+$('ptil').value||+$('pfra').value===SIDST)$('pfra').value=Math.min($('ptil').value,SIDST-1);prisbar();D&&tegn()};
+$('ptil').oninput=()=>{if(+$('ptil').value<Math.max(1,+$('pfra').value))$('ptil').value=Math.max(1,$('pfra').value);prisbar();D&&tegn()};
 const vindue=$('vindue');
 $('liste').onclick=x=>{
  const b=x.target.closest('.bil'),v=b&&D.varer.find(v=>v.id===b.dataset.id);if(!v)return;const k=klip(v);
