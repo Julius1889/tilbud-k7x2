@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="da"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Gitter</title>
+<style>body{margin:0;font:13px sans-serif;background:#fff;color:#000;display:flex;gap:10px}#s{position:relative;width:572px;height:970px;flex:none}#s img{width:100%;height:100%}#s i{position:absolute;background:#0ff;mix-blend-mode:difference}#s b{position:absolute;background:#000;color:#fff;font-size:11px}#s u{position:absolute;outline:3px solid #f0f;text-decoration:none}#s u span{background:#f0f;color:#fff;font-size:11px}ol{padding-left:24px;margin:4px}</style>
+<div id="s"></div><div id="t">Henter …</div>
+<script>
+// gitter.html?avis=<navn>&side=2            avisside med gitter i procent
+// gitter.html?avis=<navn>&side=2&kontrol=1  avisside med de udsnit, der står i tilbud.json
+const q=new URLSearchParams(location.search),avis=q.get('avis')||'',side=+q.get('side')||1,s=document.getElementById('s'),t=document.getElementById('t');
+const el=(n,css,txt='')=>{const x=document.createElement(n);x.style.cssText=css;x.textContent=txt;s.append(x);return x};
+(async()=>{
+ if(!/^[\w-]+$/.test(avis))throw Error('Mangler ?avis=');
+ const f=(await(await fetch('https://endpoints.leaflets.schwarz/v4/flyer?region_id=0&flyer_identifier='+avis)).json()).flyer,p=f.pages.find(p=>p.number===side);
+ if(!p)throw Error('Avisen har '+f.pages.length+' sider');
+ const i=new Image();i.src=p.zoom;s.append(i);await i.decode();
+ const h=document.createElement('p');h.textContent=`KLAR: side ${side} af ${f.pages.length}. Avisen gælder ${f.offerStartDate} til ${f.offerEndDate}.`;t.replaceChildren(h);
+ if(q.get('kontrol')){
+  const d=await(await fetch('tilbud.json?'+Date.now())).json(),v=d.varer.filter(v=>v.side===side&&v.avis.includes('/'+avis+'/'));
+  for(const x of v){const[a,b,c,e]=x.foto,u=el('u',`left:${a}%;top:${b}%;width:${c-a}%;height:${e-b}%`),n=document.createElement('span');n.textContent=x.navn+' '+x.pris;u.append(n)}
+  h.textContent+=` ${v.length} varer i tilbud.json.`;
+ }else for(let k=5;k<100;k+=5){const w=k%10?1:2;el('i',`left:${k}%;top:0;bottom:0;width:${w}px`);el('i',`top:${k}%;left:0;right:0;height:${w}px`);if(k%10==0){el('b',`left:${k}%;top:0`,k);el('b',`top:${k}%;left:0`,k)}}
+ const o=document.createElement('ol');for(const l of p.links||[]){const x=document.createElement('li');x.textContent=l.title||l.url;o.append(x)}
+ const m=document.createElement('p');m.textContent='Links på siden (kun en hjælp, ikke alle varer har link):';t.append(m,o);
+})().catch(e=>t.textContent='FEJL: '+e.message);
+</script></html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lidl Tilbud</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1020);--ink:light-dark(#2b1230,#f8ecf4);--soft:light-dark(#6d5571,#c3aec6);--line:light-dark(#e6dbe7,#442e48);--top:light-dark(#ff7a3d,#5b1f4e);--topink:light-dark(#2b1230,#fff);--hot:light-dark(#b3174b,#ff8fae);--flade:light-dark(#fdeee2,#dccbd8);--fill:light-dark(#2b1230,#f8ecf4);--flade2:light-dark(#f1edf2,#2c1c30);--onfill:light-dark(#fff,#1d1020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.pris{font-family:Gabarito,Figtree,sans-serif;font-weight:800;line-height:1.05;margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:16px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--top);color:var(--topink);padding:28px 0 24px}
+h1{font-size:clamp(34px,6vw,52px)}header p{margin:8px 0 0;max-width:65ch}
+</style>
+<header><div class="w"><h1>Lidl Tilbud</h1><p id="info">Henter tilbud …</p></div></header>
+<style>
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.felt{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#q{flex:1 1 220px}#q,select{height:46px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);padding:0 12px}
+.felt label{display:flex;gap:8px;align-items:center;min-height:44px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--hot);flex:none;margin:0}
+#kat{display:flex;gap:8px;overflow-x:auto;padding:10px 3px 3px}
+#kat button{flex:none;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:none}
+@media(max-width:700px){nav{position:static}}
+#kat button[aria-pressed=true]{background:var(--fill);color:var(--onfill);border-color:var(--fill);font-weight:600}
+</style>
+<nav><div class="w"><div class="felt">
+<input id="q" type="search" placeholder="Søg efter vare eller mærke" aria-label="Søg efter vare eller mærke">
+<select id="sort" aria-label="Sortering"><option value="kat">Efter kategori</option><option value="pris">Billigste først</option><option value="rabat">Største rabat først</option></select>
+<label><input id="usnart" type="checkbox">Skjul ikke-aktive tilbud</label>
+<label><input id="uplus" type="checkbox">Skjul Lidl Plus-priser</label>
+<label><input id="ufast" type="checkbox">Skjul faste lave priser</label></div>
+<div id="kat" role="group" aria-label="Kategori"></div></div></nav>
+<style>
+main{padding:20px 0 120px}h2{font-size:28px;margin:30px 0 6px}
+ul{list-style:none;margin:0;padding:0}
+.net{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));column-gap:36px}
+.net li{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}
+.net a.bil{display:block;width:96px;text-align:center;font-size:13px;line-height:1.3;font-weight:600;text-decoration:none}.bil i{display:grid;place-items:center;width:96px;height:96px;border-radius:12px;background:var(--flade);margin-bottom:4px;overflow:hidden}.bil svg{display:block;width:72px;height:72px}.bil b{display:block;position:relative;overflow:hidden}.bil img{position:absolute;max-width:none}.bil span{text-decoration:underline;text-underline-offset:2px}.bil:hover i{outline:2px solid var(--hot)}
+.til{display:block;width:44px;height:44px;margin:6px 0 0 auto;border:2px solid var(--ink);border-radius:50%;background:none;padding:0}.til svg{display:block;width:20px;height:20px;margin:auto}.til[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--bg)}
+.navn{font-weight:700}
+.net a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}.net a:hover{text-decoration-color:currentColor}
+small{display:block;font-size:14px;color:var(--soft)}
+.h{text-align:right;max-width:140px}.pris{font-size:27px;white-space:nowrap}.pris.nej{font:600 14px/1.3 Figtree,sans-serif;white-space:normal}
+.rab{color:var(--hot);font-weight:700}
+.fast{display:inline-block;border:1px solid currentColor;font-size:13px;font-weight:700;border-radius:4px;padding:0 7px;margin-top:3px}
+.snart{background:var(--flade2);margin-inline:-10px;padding-inline:10px!important}.snart .bil i{filter:grayscale(1);opacity:.6}.maerkat{display:inline-block;border:2px dashed currentColor;border-radius:6px;font-size:14px;font-weight:700;padding:2px 8px;margin-bottom:5px}
+.plus{display:inline-block;background:var(--hot);color:var(--bg);font-size:13px;font-weight:700;border-radius:4px;padding:1px 7px;margin-top:3px}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:36px;padding-top:14px;max-width:75ch}footer a{color:inherit}
+</style>
+<main class="w"><p id="antal" role="status"></p><div id="liste"></div>
+<footer>Uofficiel oversigt uden tilknytning til Lidl. Varer og priser er læst fra ugens tilbudsavis. Billederne er udsnit af avisen og vises direkte fra Lidl. Tryk på et billede for at se siden i avisen. Priser markeret Lidl Plus kræver Lidls app. Tjek altid prisen i butikken. <a href="https://www.lidl.dk/c/tilbudsavis/s10013730">Åbn tilbudsavisen hos Lidl</a></footer></main>
+<style>
+#kurv{position:fixed;inset:auto 0 0;z-index:3;background:var(--fill);color:var(--onfill)}
+#kurv .w{padding-block:10px}.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#kurv button{height:44px;border:1px solid currentColor;border-radius:8px;background:none;padding:0 14px;font-weight:600}
+#kl{max-height:45vh;overflow:auto;margin-top:8px}#kl li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);padding:6px 0}
+#kl span{flex:1}
+</style>
+<aside id="kurv" aria-label="Indkøbsliste" hidden><div class="w"><div class="bar"><strong id="sum"></strong><span><button id="vis" aria-expanded="false">Vis liste</button> <button id="kopi">Kopiér</button> <button id="ryd">Ryd</button></span></div><ul id="kl" hidden></ul></div></aside>
+<script src="ikoner.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const kr=n=>n.toLocaleString('da-DK',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' kr.';
+const dag=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},langt=s=>dag(s).toLocaleDateString('da-DK',{day:'numeric',month:'long'});
+const gem=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},hent=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+// Dagens dato i Danmark, så en vare skifter til aktiv ved midnat uanset enhedens tidszone
+const nu=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Copenhagen'}).format(new Date());
+const snart=v=>v.fra>idag,ugedag=s=>dag(s).toLocaleDateString('da-DK',{weekday:'long',day:'numeric',month:'long'});
+const rab=v=>v.foer&&v.pris?Math.floor((v.foer-v.pris)/v.foer*100):0;
+const tal=n=>n.toLocaleString('da-DK',{minimumFractionDigits:n%1?2:0});const link=v=>{const a=v.avis||D.avis;return /^https:\/\/www\.lidl\.dk\//.test(a)?a+(+v.side||1):'https://www.lidl.dk/c/tilbudsavis/s10013730'};
+let D,alle=[],idag=nu(),kat='',valgt=new Set(hent('tilbud-kurv',[]));
+const f=hent('tilbud-filter',{});$('q').value=f.q||'';$('sort').value=f.s||'kat';$('uplus').checked=!!f.p;$('usnart').checked=!!f.n;$('ufast').checked=!!f.t;kat=f.k||'';
+const tegnKnap=p=>`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${p?'M3 11l5 5L17 5':'M10 3v14M3 10h14'}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const knap=v=>`<button class="til" data-id="${e(v.id)}" aria-pressed="${valgt.has(v.id)}" aria-label="${e(v.navn)} på indkøbslisten">${tegnKnap(valgt.has(v.id))}</button>`;
+// Fotoet er et udsnit af avissiden, hentet direkte fra Lidl. foto = [venstre, top, højre, bund] i procent af siden.
+const sider={},slug=v=>((v.avis||D.avis||'').match(/\/tilbudsavis\/([\w-]+)\/view/)||[])[1];
+const ok=u=>/^https:\/\/[\w.-]+\.leaflets\.schwarz\//.test(u||'');
+const hentSider=()=>Promise.all([...new Set(D.varer.map(slug).filter(Boolean))].map(s=>fetch('https://endpoints.leaflets.schwarz/v4/flyer?region_id=0&flyer_identifier='+s).then(r=>r.json()).then(j=>{sider[s]=Object.fromEntries(j.flyer.pages.map(p=>[p.number,p]))}).catch(()=>{})));
+const billede=v=>{
+ const p=sider[slug(v)]?.[v.side],f=v.foto;if(!p||!ok(p.image)||f?.length!==4)return ikon(v.ikon);
+ const[x,y,x2,y2]=f.map(Number),fb=(x2-x)/100,fh=(y2-y)/100,forhold=p.height/p.width;if(!(fb>0&&fh>0&&forhold>0))return ikon(v.ikon);
+ const W=Math.min(96/fb,96/(fh*forhold)),H=W*forhold;
+ return `<b style="width:${W*fb}px;height:${H*fh}px"><img src="${e(p.image)}"${ok(p.zoom)?` srcset="${e(p.image)} ${Math.round(1200/forhold)}w, ${e(p.zoom)} ${+p.width}w" sizes="${Math.ceil(W)}px"`:''} alt="" loading="lazy" data-ikon="${e(v.ikon)}" style="width:${W}px;height:${H}px;left:${-W*x/100}px;top:${-H*y/100}px"></b>`;
+};
+document.addEventListener('error',x=>{const i=x.target.dataset?.ikon;if(i)x.target.closest('i').innerHTML=ikon(i)},true);
+const raekke=v=>`<li${snart(v)?' class="snart"':''}><a class="bil" href="${e(link(v))}" aria-label="Se ${e(v.navn)} i avisen, side ${+v.side}"><i>${billede(v)}</i><span>Avis, s. ${+v.side}</span></a><div>${snart(v)?`<span class="maerkat">Ikke aktiv endnu<br>${v.fra===v.til?'Kun':'Fra'} ${ugedag(v.fra)}</span><br>`:''}<span class="navn">${e(v.navn)}</span><small>${[v.maerke,v.maengde,v.enhed&&v.enhed.replace('/',' kr./')].filter(Boolean).map(e).join(' · ')}</small>${v.note?`<small>${e(v.note)}</small>`:''}${v.til===idag?'<small class="rab">Sidste dag i dag</small>':v.fra===v.til?'':`<small>Til og med ${langt(v.til)}</small>`}</div><div class="h">${v.pris==null?'<div class="pris nej">Pris ikke oplyst</div>':`<div class="pris">${v.antal?`<small>${e(v.antal)}</small>`:''}${kr(v.pris)}</div>`}${v.foer?`<small>${v.plus?'Uden Plus':'Før'} ${tal(v.foer)}${v.foerTil?'–'+tal(v.foerTil):''} kr.${v.foerTil?'':` <span class="rab">−${rab(v)}%</span>`}</small>`:''}${v.plus?'<span class="plus">Lidl Plus</span>':''}${v.fast?'<span class="fast">Fast lav pris</span>':''}${knap(v)}</div></li>`;
+const tegn=()=>{
+ const q=$('q').value.trim().toLowerCase(),s=$('sort').value,p=$('uplus').checked,t=$('ufast').checked,n=$('usnart').checked;gem('tilbud-filter',{q:$('q').value,s,p,t,n,k:kat});
+ const l=D.varer.filter(v=>(!n||!snart(v))&&(!kat||v.kat===kat)&&(!p||!v.plus)&&(!t||!v.fast)&&(!q||(v.navn+' '+v.maerke+' '+v.kat).toLowerCase().includes(q)));
+ $('kat').innerHTML=['',...D.kategorier].map(k=>`<button data-k="${e(k)}" aria-pressed="${k===kat}">${e(k||'Alle')}</button>`).join('');
+ $('antal').textContent=l.length?`${l.length} tilbud vises. Tryk på billedet for at se varen i avisen, og på plus for at lægge varen på din indkøbsliste.`:'Ingen tilbud passer. Prøv et andet ord, vælg Alle, eller fjern et flueben.';
+ const net=a=>`<ul class="net">${a.map(raekke).join('')}</ul>`;
+ $('liste').innerHTML=s==='kat'?D.kategorier.map(k=>{const a=l.filter(v=>v.kat===k).sort((a,b)=>snart(a)-snart(b));return a.length?`<section><h2>${e(k)}</h2>${net(a)}</section>`:''}).join(''):net([...l].sort((a,b)=>snart(a)-snart(b)||(s==='pris'?(a.pris??1e9)-(b.pris??1e9):rab(b)-rab(a))));
+};
+const kurv=()=>{
+ const a=D.varer.filter(v=>valgt.has(v.id));$('kurv').hidden=!a.length;
+ $('sum').textContent=`${a.length} ${a.length===1?'vare':'varer'}, ${kr(a.reduce((n,v)=>n+(v.pris||0),0))}`;
+ $('kl').innerHTML=a.map(v=>`<li><span>${e(v.navn)}${v.antal?' ('+e(v.antal)+')':''}${snart(v)?`<br>Ikke aktiv, ${v.fra===v.til?'kun':'fra'} ${ugedag(v.fra)}`:''}</span><b>${v.pris==null?'?':kr(v.pris)}</b><button data-fjern="${e(v.id)}" aria-label="Fjern ${e(v.navn)}">Fjern</button></li>`).join('');
+ gem('tilbud-kurv',[...valgt]);
+};
+$('q').oninput=$('sort').onchange=$('usnart').onchange=$('uplus').onchange=$('ufast').onchange=()=>D&&tegn();
+$('kat').onclick=x=>{const b=x.target.closest('button');if(!b)return;kat=b.dataset.k;const pos=$('kat').scrollLeft;tegn();$('kat').scrollLeft=pos;[...$('kat').children].find(c=>c.dataset.k===kat)?.focus({preventScroll:true})};
+$('liste').onclick=x=>{const b=x.target.closest('.til');if(!b)return;const i=b.dataset.id,p=!valgt.has(i);p?valgt.add(i):valgt.delete(i);b.setAttribute('aria-pressed',p);b.innerHTML=tegnKnap(p);kurv()};
+$('kl').onclick=x=>{const i=x.target.dataset.fjern;if(i){valgt.delete(i);kurv();tegn()}};
+$('vis').onclick=()=>{const h=$('kl').hidden=!$('kl').hidden;$('vis').textContent=h?'Vis liste':'Skjul liste';$('vis').setAttribute('aria-expanded',!h)};
+$('ryd').onclick=()=>{valgt.clear();kurv();tegn()};
+$('kopi').onclick=async()=>{const t=D.varer.filter(v=>valgt.has(v.id)).map(v=>`${v.navn}${v.maerke?', '+v.maerke:''}${v.maengde?', '+v.maengde:''}: ${v.antal?v.antal+' ':''}${v.pris==null?'pris ikke oplyst':kr(v.pris)}${v.plus?' (Lidl Plus)':''}${snart(v)?` (${v.fra===v.til?'kun':'fra'} ${langt(v.fra)})`:''}`).join('\n');try{await navigator.clipboard.writeText(t);$('kopi').textContent='Kopieret'}catch{$('kopi').textContent='Kunne ikke kopiere'}setTimeout(()=>$('kopi').textContent='Kopiér',1800)};
+// Udløbne varer vises aldrig
+const status=()=>{idag=nu();D.varer=alle.filter(v=>v.til>=idag);const k=D.varer.filter(snart).length;
+ $('info').textContent=D.varer.length?`${D.varer.length-k} aktive tilbud i dag${k?` og ${k}, der starter senere`:''}. Opdateret ${langt(D.hentet)}.`:'Der er ingen gældende tilbud lige nu. Listen bliver fyldt ved næste opdatering.'};
+document.addEventListener('visibilitychange',()=>{if(D&&!document.hidden&&nu()!==idag){status();tegn();kurv()}});
+fetch('tilbud.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ D=d;alle=d.varer;if(kat&&!D.kategorier.includes(kat))kat='';const set=new Set();
+ for(const v of alle){if(set.has(v.id))v.id+='-'+v.fra;set.add(v.id)}
+ status();
+ const ids=new Set(D.varer.map(v=>v.id));valgt=new Set([...valgt].filter(i=>ids.has(i)));tegn();kurv();hentSider().then(tegn);
+}).catch(()=>{$('info').textContent='Tilbuddene kunne ikke hentes. Genindlæs siden.'});
+}
+</script></body></html>
