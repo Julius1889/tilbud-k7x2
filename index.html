@@ -106,7 +106,7 @@ ${v.maerke?`<span class="maerke">${e(v.maerke)}</span>`:'<span class="maerke">&n
 const tegn=()=>{
  const q=$('q').value.trim().toLowerCase(),s=$('sort').value,lav=TRIN[$('pfra').value],hoej=TRIN[$('ptil').value],alt=!lav&&hoej===Infinity;gem('tilbud-filter',{q:$('q').value,s,lav,hoej});
  const l=D.varer.filter(v=>(alt||v.pris!=null&&v.pris>=lav&&v.pris<=hoej)&&(!q||(v.navn+' '+v.maerke+' '+v.kat).toLowerCase().includes(q)));
- if(s==='pris')l.sort((a,b)=>(a.pris??1e9)-(b.pris??1e9));else if(s==='rabat')l.sort((a,b)=>rab(b)-rab(a));else l.sort((a,b)=>a.fra.localeCompare(b.fra)||a.avis.localeCompare(b.avis)||a.side-b.side);
+ if(s==='pris')l.sort((a,b)=>(a.pris??1e9)-(b.pris??1e9));else if(s==='rabat')l.sort((a,b)=>rab(b)-rab(a));else l.sort((a,b)=>(snart(a)?a.fra:'').localeCompare(snart(b)?b.fra:'')||a.avis.localeCompare(b.avis)||a.side-b.side);
  $('antal').textContent=l.length?'':'Ingen tilbud passer. Prøv et andet ord eller en anden pris.';
  const del=(t,a)=>a.length?`<section><h2>${t} (${a.length})</h2><ul class="net">${a.map(kort).join('')}</ul></section>`:'';
  $('liste').innerHTML=del('Gælder nu',l.filter(v=>!snart(v)))+del('Starter senere',l.filter(snart));
