@@ -35,8 +35,8 @@ h2{font-size:28px;font-weight:900;margin:28px 0 14px}
 .net{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(50%,250px),1fr));overflow:hidden}
 
 .net li{display:flex;flex-direction:column;padding:16px;margin:0 0 -1px -1px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
-.bil{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.bil i{display:grid;place-items:center;aspect-ratio:1;overflow:hidden}.bil svg{width:60%;height:60%}
-.klip{display:block;position:relative;overflow:hidden;border-radius:4px}.klip img{position:absolute;max-width:none}
+.bil{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.bil i{background:#f4f5f7;display:grid;place-items:center;aspect-ratio:1;overflow:hidden}.bil svg{width:60%;height:60%}
+.bil i:has(.klip){background:none}.klip{display:block;position:relative;overflow:hidden;border-radius:4px}.klip img{position:absolute;max-width:none}
 .bil:hover .klip{outline:2px solid var(--blaa)}
 .maerke{font-size:13px;text-transform:uppercase;letter-spacing:.02em;margin-top:14px}.navn{font-weight:700;font-size:17px;line-height:1.25;overflow-wrap:break-word;hyphens:auto}.navn:first-of-type{margin-top:2px}
 small{display:block;font-size:14px;color:var(--soft);margin-top:2px}small.roed{color:#c4000e;font-weight:700}
@@ -84,14 +84,19 @@ const beloeb=i=>{const x=parseFloat($(i).value.replace(',','.'));return x>=0?x:n
 // Fotoet er et udsnit af avissiden, hentet direkte fra Lidl. foto = [venstre, top, højre, bund] i procent af siden.
 const API='https://endpoints.leaflets.schwarz/v4/',sider={},navnPaa=u=>((u||'').match(/\/tilbudsavis\/([\w-]+)\//)||[])[1];
 const ok=u=>/^https:\/\/[\w.-]+\.leaflets\.schwarz\//.test(u||'');
-const hentSider=()=>Promise.all([...new Set(D.varer.map(v=>navnPaa(v.avis)).filter(s=>s&&!sider[s]))].map(s=>fetch(API+'flyer?region_id=0&flyer_identifier='+s).then(r=>r.json()).then(j=>{sider[s]=Object.fromEntries(j.flyer.pages.map(p=>[p.number,p]))}).catch(()=>{})));
+// Lidls server fejler en gang imellem, så alt prøves op til fire gange
+const vent=ms=>new Promise(r=>setTimeout(r,ms));
+const hentJson=async u=>{for(let n=0;;n++)try{const r=await fetch(u);if(!r.ok)throw 0;return await r.json()}catch(x){if(n>2)throw x;await vent(700*(n+1))}};
+let siderKlar=false;
+const hentSider=()=>Promise.all([...new Set(D.varer.map(v=>navnPaa(v.avis)).filter(s=>s&&!sider[s]))].map(s=>hentJson(API+'flyer?region_id=0&flyer_identifier='+s).then(j=>{sider[s]=Object.fromEntries(j.flyer.pages.map(p=>[p.number,p]))}).catch(()=>{})));
 const klip=v=>{
  const p=sider[navnPaa(v.avis)]?.[v.side],f=v.foto;if(!p||!ok(p.image)||f?.length!==4)return null;
  const[x,y,x2,y2]=f.map(Number),fb=(x2-x)/100,fh=(y2-y)/100,r=p.height/p.width;return fb>0&&fh>0&&r>0?{p,x,y,fb,fh,r,forhold:fh*r/fb}:null;
 };
 const foto=(v,k,mål,W,stor)=>`<b class="klip" style="${mål}"><img src="${e(stor&&ok(k.p.zoom)?k.p.zoom:k.p.image)}"${!stor&&ok(k.p.zoom)?` srcset="${e(k.p.image)} ${Math.round(1200/k.r)}w, ${e(k.p.zoom)} ${+k.p.width}w" sizes="${W}px" loading="lazy"`:''} alt="" data-ikon="${e(v.ikon)}" style="width:${100/k.fb}%;height:${100/k.fh}%;left:${-k.x/k.fb}%;top:${-k.y/k.fh}%"></b>`;
-const billede=v=>{const k=klip(v);if(!k)return ikon(v.ikon);const W=Math.min(1/k.fb,1/(k.fh*k.r));return foto(v,k,`width:${W*k.fb*100}%;height:${W*k.fh*k.r*100}%`,Math.ceil(W*260))};
-document.addEventListener('error',x=>{const i=x.target.dataset?.ikon;if(i)x.target.closest('.klip').outerHTML=ikon(i)},true);
+const billede=v=>{const k=klip(v);if(!k)return siderKlar?ikon(v.ikon):'';const W=Math.min(1/k.fb,1/(k.fh*k.r));return foto(v,k,`width:${W*k.fb*100}%;height:${W*k.fh*k.r*100}%`,Math.ceil(W*260))};
+document.addEventListener('error',x=>{const b=x.target,i=b.dataset?.ikon;if(!i)return;const n=+(b.dataset.n||0)+1;b.dataset.n=n;
+ if(n>3){const k=b.closest('.klip');if(k)k.outerHTML=ikon(i)}else setTimeout(()=>{const u=b.getAttribute('src');b.removeAttribute('srcset');b.src=u},800*n)},true);
 
 const kort=v=>`<li${snart(v)?' class="snart"':''}>${snart(v)?`<div class="start">Ikke aktiv endnu<br>Gælder ${start(v)}</div>`:''}<button class="bil" data-id="${e(v.id)}" aria-label="Vis ${e(v.navn)} større"><i>${billede(v)}</i></button>
 ${v.maerke?`<span class="maerke">${e(v.maerke)}</span>`:'<span class="maerke">&nbsp;</span>'}<span class="navn">${e(v.navn)}</span><small>${[v.maengde,v.enhed&&v.enhed.replace('/',' kr./')].filter(Boolean).map(e).join(' · ')}</small>${v.note?`<small>${e(v.note)}</small>`:''}${v.til===idag?'<small class="roed">Sidste dag i dag</small>':v.fra===v.til?'':`<small>Til og med ${langt(v.til)}</small>`}
@@ -115,11 +120,11 @@ const status=()=>{
 const hentListe=async()=>{
  const r=await fetch('tilbud.json?t='+Date.now());if(!r.ok)throw 0;D=await r.json();alle=D.varer;
  const set=new Set();for(const v of alle){if(set.has(v.id))v.id+='-'+v.fra;set.add(v.id)}
- status();tegn();hentSider().then(tegn);
+ status();tegn();hentSider().then(()=>{siderKlar=true;tegn()});
 };
 // Spørger Lidl, hvilke aviser der findes, og finder dem, der ikke er lagt ind endnu
 const tjekLidl=async()=>{
- const j=await(await fetch(API+'overview?client_locale=lidl/da-DK')).json();
+ const j=await hentJson(API+'overview?client_locale=lidl/da-DK');
  const a=j.categories.flatMap(c=>c.subcategories).filter(s=>s.name==='Lidl avisen').flatMap(s=>s.flyers);if(!a.length)throw 0;
  ulaest=a.map(x=>({navn:navnPaa(x.flyerUrlAbsolute),url:x.flyerUrlAbsolute,fra:x.offerStartDate,til:x.offerEndDate})).filter(x=>x.navn&&/^https:\/\/www\.lidl\.dk\//.test(x.url)&&x.til>=nu()&&!D.aviser[x.navn]);status();
 };
