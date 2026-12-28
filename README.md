@@ -27,5 +27,5 @@ og åbn http://localhost:8000
 Uofficiel oversigt uden tilknytning til Lidl.
 
 ## Daglig opdatering
-En planlagt opgave i Claude følger `OPDATERING.md`. `gitter.html` hjælper med at finde
+En planlagt opgave i Claude følger `OPDATERING.md`. `hent.py` henter siderne og hjælper med at finde
 billedudsnit, og `tjek.py` stopper en ufuldstændig liste.
